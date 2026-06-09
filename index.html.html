@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is this reportable? | TOTC PALM Reporting Guide</title>
+<style>
+  :root {
+    --green-dark: #1B5E20;
+    --green-mid: #2E7D32;
+    --green-light: #43A047;
+    --green-pale: #E8F5E9;
+    --green-border: #A5D6A7;
+    --red-dark: #B71C1C;
+    --red-mid: #C62828;
+    --red-pale: #FFEBEE;
+    --red-border: #EF9A9A;
+    --amber-dark: #E65100;
+    --amber-mid: #F57C00;
+    --amber-pale: #FFF3E0;
+    --amber-border: #FFCC80;
+    --blue-dark: #0D47A1;
+    --blue-mid: #1565C0;
+    --blue-pale: #E3F2FD;
+    --blue-border: #90CAF9;
+    --purple-dark: #4A148C;
+    --purple-mid: #6A1B9A;
+    --purple-pale: #F3E5F5;
+    --purple-border: #CE93D8;
+    --teal-dark: #004D40;
+    --teal-mid: #00695C;
+    --teal-pale: #E0F2F1;
+    --teal-border: #80CBC4;
+    --grey-50: #FAFAFA;
+    --grey-100: #F5F5F5;
+    --grey-200: #EEEEEE;
+    --grey-300: #E0E0E0;
+    --grey-400: #BDBDBD;
+    --grey-600: #757575;
+    --grey-800: #424242;
+    --grey-900: #212121;
+    --white: #FFFFFF;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #F0F4F0;
+    min-height: 100vh;
+    color: var(--grey-900);
+  }
+
+  /* ── Header ─────────────────────────────────── */
+  .header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+    padding: 36px 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: 80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-logo {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 18px;
+  }
+  .logo-badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    max-width: 540px;
+    line-height: 1.6;
+  }
+  .header-meta {
+    margin-top: 18px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-pill {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .header-pill svg { opacity: 0.8; }
+
+  /* ── Main layout ─────────────────────────────── */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  /* ── Step indicator ──────────────────────────── */
+  .step-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 28px;
+  }
+  .step {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    color: var(--grey-400);
+    transition: color .2s;
+  }
+  .step.active { color: var(--green-mid); font-weight: 600; }
+  .step.done { color: var(--grey-600); }
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--grey-300);
+    color: var(--grey-600);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+  .step.active .step-num {
+    background: var(--green-mid);
+    color: #fff;
+  }
+  .step.done .step-num {
+    background: var(--green-pale);
+    color: var(--green-mid);
+  }
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--grey-300);
+    margin: 0 8px;
+    max-width: 60px;
+  }
+
+  /* ── Section label ───────────────────────────── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--grey-600);
+    margin-bottom: 14px;
+  }
+
+  /* ── Category grid ───────────────────────────── */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .cat-card {
+    background: var(--white);
+    border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius-lg);
+    padding: 20px 20px 18px;
+    cursor: pointer;
+    transition: all .18s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+    width: 100%;
+  }
+  .cat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .cat-card:focus-visible {
+    outline: 3px solid var(--green-light);
+    outline-offset: 2px;
+  }
+  .cat-card.selected {
+    border-width: 2px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .cat-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+  .cat-text { flex: 1; }
+  .cat-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .cat-sub {
+    font-size: 13px;
+    color: var(--grey-600);
+    line-height: 1.4;
+  }
+  .cat-arrow {
+    font-size: 18px;
+    color: var(--grey-400);
+    align-self: center;
+    flex-shrink: 0;
+    transition: transform .18s;
+  }
+  .cat-card:hover .cat-arrow { transform: translateX(3px); }
+
+  /* colour themes for categories */
+  .theme-red .cat-icon { background: var(--red-pale); color: var(--red-mid); }
+  .theme-red:hover, .theme-red.selected { border-color: var(--red-border); background: #FFFAFA; }
+  .theme-red.selected .cat-arrow { color: var(--red-mid); }
+
+  .theme-amber .cat-icon { background: var(--amber-pale); color: var(--amber-mid); }
+  .theme-amber:hover, .theme-amber.selected { border-color: var(--amber-border); background: #FFFDF9; }
+  .theme-amber.selected .cat-arrow { color: var(--amber-mid); }
+
+  .theme-blue .cat-icon { background: var(--blue-pale); color: var(--blue-mid); }
+  .theme-blue:hover, .theme-blue.selected { border-color: var(--blue-border); background: #F8FBFF; }
+  .theme-blue.selected .cat-arrow { color: var(--blue-mid); }
+
+  .theme-green .cat-icon { background: var(--green-pale); color: var(--green-mid); }
+  .theme-green:hover, .theme-green.selected { border-color: var(--green-border); background: #F9FDF9; }
+  .theme-green.selected .cat-arrow { color: var(--green-mid); }
+
+  .theme-teal .cat-icon { background: var(--teal-pale); color: var(--teal-mid); }
+  .theme-teal:hover, .theme-teal.selected { border-color: var(--teal-border); background: #F7FDFC; }
+  .theme-teal.selected .cat-arrow { color: var(--teal-mid); }
+
+  .theme-purple .cat-icon { background: var(--purple-pale); color: var(--purple-mid); }
+  .theme-purple:hover, .theme-purple.selected { border-color: var(--purple-border); background: #FDF7FF; }
+  .theme-purple.selected .cat-arrow { color: var(--purple-mid); }
+
+  /* ── Question panel ──────────────────────────── */
+  .q-panel {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    display: none;
+    animation: slideIn .2s ease;
+  }
+  .q-panel.visible { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-header {
+    padding: 20px 24px 18px;
+    border-bottom: 1px solid var(--grey-200);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .q-header-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .q-header-text { flex: 1; }
+  .q-header-cat {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--grey-600);
+    margin-bottom: 3px;
+  }
+  .q-header-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--grey-900);
+  }
+  .q-body { padding: 24px; }
+  .q-prompt {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--grey-800);
+    margin-bottom: 16px;
+  }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-opt {
+    background: var(--grey-50);
+    border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+    color: var(--grey-800);
+    transition: all .15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    line-height: 1.4;
+  }
+  .q-opt:hover {
+    background: var(--white);
+    border-color: var(--grey-400);
+    box-shadow: var(--shadow-sm);
+    color: var(--grey-900);
+  }
+  .q-opt:focus-visible { outline: 3px solid var(--green-light); outline-offset: 2px; }
+  .q-opt-bullet {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--grey-400);
+    flex-shrink: 0;
+    transition: background .15s;
+  }
+  .q-opt:hover .q-opt-bullet { background: var(--green-mid); }
+  .q-result-area { margin-top: 16px; }
+
+  /* ── Result cards ─────────────────────────────── */
+  .result-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    animation: slideIn .2s ease;
+  }
+  .result-top {
+    padding: 18px 22px 16px;
+  }
+  .result-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .result-deadline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1.5px solid;
+  }
+  .result-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .result-bottom {
+    background: rgba(255,255,255,0.7);
+    border-top: 1px solid;
+    padding: 18px 22px;
+  }
+  .result-bottom-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--grey-600);
+  }
+  .result-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .result-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--grey-800);
+    line-height: 1.5;
+  }
+  .step-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* CRITICAL */
+  .rc-critical .result-top { background: var(--red-pale); border: 1.5px solid var(--red-border); border-bottom: none; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .rc-critical .result-badge { background: var(--red-mid); color: #fff; }
+  .rc-critical .result-deadline-pill { color: var(--red-dark); border-color: var(--red-border); background: rgba(255,255,255,0.6); }
+  .rc-critical .result-heading { color: var(--red-dark); }
+  .rc-critical .result-bottom { border-color: var(--red-border); border-left: 1.5px solid var(--red-border); border-right: 1.5px solid var(--red-border); border-bottom: 1.5px solid var(--red-border); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  .rc-critical .step-dot { background: var(--red-pale); color: var(--red-dark); border: 1px solid var(--red-border); }
+
+  /* NON-CRITICAL */
+  .rc-noncritical .result-top { background: var(--amber-pale); border: 1.5px solid var(--amber-border); border-bottom: none; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .rc-noncritical .result-badge { background: var(--amber-mid); color: #fff; }
+  .rc-noncritical .result-deadline-pill { color: var(--amber-dark); border-color: var(--amber-border); background: rgba(255,255,255,0.6); }
+  .rc-noncritical .result-heading { color: var(--amber-dark); }
+  .rc-noncritical .result-bottom { border-color: var(--amber-border); border-left: 1.5px solid var(--amber-border); border-right: 1.5px solid var(--amber-border); border-bottom: 1.5px solid var(--amber-border); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  .rc-noncritical .step-dot { background: var(--amber-pale); color: var(--amber-dark); border: 1px solid var(--amber-border); }
+
+  /* OTHER */
+  .rc-other .result-top { background: var(--blue-pale); border: 1.5px solid var(--blue-border); border-bottom: none; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .rc-other .result-badge { background: var(--blue-mid); color: #fff; }
+  .rc-other .result-deadline-pill { color: var(--blue-dark); border-color: var(--blue-border); background: rgba(255,255,255,0.6); }
+  .rc-other .result-heading { color: var(--blue-dark); }
+  .rc-other .result-bottom { border-color: var(--blue-border); border-left: 1.5px solid var(--blue-border); border-right: 1.5px solid var(--blue-border); border-bottom: 1.5px solid var(--blue-border); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  .rc-other .step-dot { background: var(--blue-pale); color: var(--blue-dark); border: 1px solid var(--blue-border); }
+
+  /* NOT REPORTABLE */
+  .rc-notreport .result-top { background: var(--green-pale); border: 1.5px solid var(--green-border); border-bottom: none; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .rc-notreport .result-badge { background: var(--green-mid); color: #fff; }
+  .rc-notreport .result-heading { color: var(--green-dark); }
+  .rc-notreport .result-bottom { border-color: var(--green-border); border-left: 1.5px solid var(--green-border); border-right: 1.5px solid var(--green-border); border-bottom: 1.5px solid var(--green-border); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  .rc-notreport .step-dot { background: var(--green-pale); color: var(--green-dark); border: 1px solid var(--green-border); }
+
+  /* DEPARTURE */
+  .rc-departure .result-top { background: var(--purple-pale); border: 1.5px solid var(--purple-border); border-bottom: none; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .rc-departure .result-badge { background: var(--purple-mid); color: #fff; }
+  .rc-departure .result-deadline-pill { color: var(--purple-dark); border-color: var(--purple-border); background: rgba(255,255,255,0.6); }
+  .rc-departure .result-heading { color: var(--purple-dark); }
+  .rc-departure .result-bottom { border-color: var(--purple-border); border-left: 1.5px solid var(--purple-border); border-right: 1.5px solid var(--purple-border); border-bottom: 1.5px solid var(--purple-border); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  .rc-departure .step-dot { background: var(--purple-pale); color: var(--purple-dark); border: 1px solid var(--purple-border); }
+
+  /* ── Back / Reset buttons ────────────────────── */
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .btn-back {
+    background: none;
+    border: 1.5px solid var(--grey-300);
+    border-radius: var(--radius-sm);
+    padding: 9px 18px;
+    font-size: 14px;
+    color: var(--grey-600);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: all .15s;
+  }
+  .btn-back:hover { border-color: var(--grey-400); color: var(--grey-800); background: var(--grey-50); }
+  .btn-reset {
+    background: var(--green-pale);
+    border: 1.5px solid var(--green-border);
+    border-radius: var(--radius-sm);
+    padding: 9px 18px;
+    font-size: 14px;
+    color: var(--green-dark);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 600;
+    transition: all .15s;
+  }
+  .btn-reset:hover { background: var(--green-border); }
+
+  /* ── Legend ──────────────────────────────────── */
+  .legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--grey-600);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  /* ── Footer ──────────────────────────────────── */
+  .footer {
+    background: var(--white);
+    border-top: 1px solid var(--grey-200);
+    padding: 20px 40px;
+    text-align: center;
+  }
+  .footer-inner { max-width: 960px; margin: 0 auto; }
+  .footer p { font-size: 12px; color: var(--grey-600); line-height: 1.7; }
+  .footer strong { color: var(--grey-800); }
+
+  /* ── Responsive ──────────────────────────────── */
+  @media (max-width: 600px) {
+    .header { padding: 24px 20px 22px; }
+    .header h1 { font-size: 22px; }
+    .main { padding: 20px 16px 40px; }
+    .cat-grid { grid-template-columns: 1fr; }
+    .q-body { padding: 18px; }
+    .result-top { padding: 14px 16px 12px; }
+    .result-bottom { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <span class="logo-badge">TOTC</span>
+      <span class="logo-badge">PALM Scheme</span>
+    </div>
+    <h1>Is this reportable?</h1>
+    <p>A quick guide to help Welfare Officers understand what needs to be reported, to who, and by when.</p>
+    <div class="header-meta">
+      <span class="header-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        AE Guidelines v2.1 (March 2026)
+      </span>
+      <span class="header-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        PALM Support Line: 1800 51 51 31
+      </span>
+      <span class="header-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        When in doubt — report it
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main ── -->
+<div class="main">
+
+  <!-- Step bar -->
+  <div class="step-bar" id="stepBar">
+    <div class="step active" id="step1"><span class="step-num">1</span> Choose a category</div>
+    <div class="step-line"></div>
+    <div class="step" id="step2"><span class="step-num">2</span> Select the situation</div>
+    <div class="step-line"></div>
+    <div class="step" id="step3"><span class="step-num">3</span> See what to do</div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#C62828"></div> Critical — 24 hrs</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F57C00"></div> Non-critical — 5pm next business day</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1565C0"></div> Other — 3 business days</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6A1B9A"></div> Departure report required</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2E7D32"></div> Not reportable to DEWR</div>
+  </div>
+
+  <!-- Category grid -->
+  <div class="section-label">Step 1 — What type of situation is this?</div>
+  <div class="cat-grid" id="catGrid">
+    <button class="cat-card theme-red" onclick="selectCat('injury')" id="cat-injury">
+      <div class="cat-icon">🩺</div>
+      <div class="cat-text">
+        <div class="cat-title">Injury or illness</div>
+        <div class="cat-sub">Worker hurt, sick, hospitalised, or worse</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </button>
+    <button class="cat-card theme-amber" onclick="selectCat('work')" id="cat-work">
+      <div class="cat-icon">📋</div>
+      <div class="cat-text">
+        <div class="cat-title">Work ending early</div>
+        <div class="cat-sub">Termination, resignation, or worker has vanished</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </button>
+    <button class="cat-card theme-blue" onclick="selectCat('police')" id="cat-police">
+      <div class="cat-icon">🚔</div>
+      <div class="cat-text">
+        <div class="cat-title">Police or legal</div>
+        <div class="cat-sub">Arrest, charges, criminal investigation</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </button>
+    <button class="cat-card theme-green" onclick="selectCat('welfare')" id="cat-welfare">
+      <div class="cat-icon">🛡️</div>
+      <div class="cat-text">
+        <div class="cat-title">Welfare concern</div>
+        <div class="cat-sub">Safety risk, exploitation, serious dispute</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </button>
+    <button class="cat-card theme-teal" onclick="selectCat('pay')" id="cat-pay">
+      <div class="cat-icon">💰</div>
+      <div class="cat-text">
+        <div class="cat-title">Pay or hours</div>
+        <div class="cat-sub">Underpayment, deductions, not enough hours</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </button>
+    <button class="cat-card theme-purple" onclick="selectCat('other')" id="cat-other">
+      <div class="cat-icon">📌</div>
+      <div class="cat-text">
+        <div class="cat-title">Something else</div>
+        <div class="cat-sub">Visa breach, licence issue, natural disaster</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </button>
+  </div>
+
+  <!-- Question panel -->
+  <div id="qPanel" class="q-panel" style="margin-top:24px">
+    <div class="q-header" id="qHeader"></div>
+    <div class="q-body">
+      <div class="q-prompt" id="qPrompt"></div>
+      <div class="q-options" id="qOptions"></div>
+      <div class="q-result-area" id="qResult"></div>
+    </div>
+    <div style="padding: 0 24px 20px;">
+      <div class="action-row">
+        <button class="btn-back" onclick="clearResult()" id="btnClearResult" style="display:none">
+          ‹ Different situation
+        </button>
+        <button class="btn-reset" onclick="reset()">
+          ↺ Start over
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Footer ── -->
+<div class="footer">
+  <div class="footer-inner">
+    <p><strong>Top of The Crop Labour Hire</strong> | Kyshan Pty Ltd ABN 61 059 235 782 | Compliance &amp; Organisational Services<br>
+    Source: PALM scheme Approved Employer Guidelines v2.1 (27 March 2026) — Chapters 9, 11, 13 | Internal use only<br>
+    Questions? Contact <strong>Kylara Long</strong> — kylara.long@topofthecrop.com.au | 0421 711 725</p>
+  </div>
+</div>
+
+<script>
+const data = {
+  injury: {
+    icon: '🩺',
+    cat: 'Injury or illness',
+    theme: 'red',
+    prompt: 'How serious is it?',
+    options: [
+      {
+        label: 'A worker has died',
+        type: 'critical',
+        heading: 'Worker death',
+        deadline: 'Within 24 hours',
+        steps: [
+          'Call the PALM Support Line immediately: 1800 51 51 31',
+          'Submit via the PALMIS portal within 24 hours',
+          'Contact your manager and directors now — do not wait',
+          'Do not speak to media. Direct all enquiries to management'
+        ]
+      },
+      {
+        label: 'Serious injury — hospitalised, surgery, or life-threatening',
+        type: 'critical',
+        heading: 'Serious injury or illness',
+        deadline: 'Within 24 hours',
+        steps: [
+          'Call the PALM Support Line: 1800 51 51 31',
+          'Submit via PALMIS within 24 hours',
+          'Include: worker name, DOB, hospital, health insurer details, and worker\'s consent to contact family and sending unit',
+          'Note the PALMIS case number for follow-up'
+        ]
+      },
+      {
+        label: 'Hospitalised OR off work more than 3 days (and WHS reportable)',
+        type: 'other',
+        heading: 'Other incident — hospitalisation or extended absence',
+        deadline: 'Within 3 business days',
+        steps: [
+          'Submit via PALMIS within 3 business days',
+          'This applies where: hospitalisation OR 3+ days off work AND your WHS obligations require reporting',
+          'If in doubt about WHS reporting, contact Kylara'
+        ]
+      },
+      {
+        label: 'Minor illness — GP visit, one sick day, nothing serious',
+        type: 'notreport',
+        heading: 'Minor illness does not need to be reported to DEWR',
+        steps: [
+          'GP visits, minor ailments, and single sick days are not reportable',
+          'Record it in your welfare notes as good practice',
+          'If it gets worse and results in hospitalisation or 3+ days off work, reassess using this tool'
+        ]
+      }
+    ]
+  },
+  work: {
+    icon: '📋',
+    cat: 'Work ending early',
+    theme: 'amber',
+    prompt: 'What is happening?',
+    options: [
+      {
+        label: 'We are planning to terminate a worker (not yet actioned)',
+        type: 'noncritical',
+        heading: 'Intention to terminate — report before it happens',
+        deadline: 'By 5pm EST next business day after you decide',
+        steps: [
+          'Report as a non-critical incident via PALMIS as soon as the decision is made',
+          'Also notify Home Affairs via ImmiAccount',
+          'A Departure Report will be required once the termination takes effect',
+          'Escalate to Kylara before any communication is issued to the worker'
+        ]
+      },
+      {
+        label: 'Termination has happened today',
+        type: 'departure',
+        heading: 'Termination — two reports required',
+        deadline: 'Both due by 5pm EST next business day',
+        steps: [
+          'Non-critical incident via PALMIS (if not already submitted when intent was flagged)',
+          'Departure Report via PALMIS — include: date, case number, summary of events and redeployment steps taken, super status, travel arrangements, confirmation of Departure Briefing',
+          'Notify Home Affairs via ImmiAccount',
+          'Confirm health insurance continues for 28 days post-termination or until departure, whichever is first'
+        ]
+      },
+      {
+        label: 'Worker has told us they want to resign',
+        type: 'noncritical',
+        heading: 'Worker intention to resign',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Provide the worker with written information about the impact on their visa, pay, accommodation, and return home support',
+          'Notify Home Affairs via ImmiAccount once resignation takes effect',
+          'Submit a Departure Report via PALMIS by 5pm EST next business day after the resignation'
+        ]
+      },
+      {
+        label: 'Worker has stopped showing up — no notice given',
+        type: 'departure',
+        heading: 'Worker has abandoned employment (disengaged)',
+        deadline: 'By 5pm EST next business day after you become aware',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day after becoming aware',
+          'Also submit a Departure Report via PALMIS by 5pm EST next business day',
+          'Notify Home Affairs via ImmiAccount',
+          'Document all attempts made to contact the worker',
+          'Health insurance must continue for a minimum of 28 days'
+        ]
+      }
+    ]
+  },
+  police: {
+    icon: '🚔',
+    cat: 'Police or legal',
+    theme: 'blue',
+    prompt: 'What has happened?',
+    options: [
+      {
+        label: 'A worker has been arrested or charged with a criminal offence',
+        type: 'critical',
+        heading: 'Worker arrest or criminal charge',
+        deadline: 'Within 24 hours',
+        steps: [
+          'Call the PALM Support Line: 1800 51 51 31',
+          'Submit via PALMIS within 24 hours',
+          'Escalate to your manager immediately',
+          'Do not attempt to intervene in legal proceedings'
+        ]
+      },
+      {
+        label: 'A worker is a victim of a crime',
+        type: 'critical',
+        heading: 'Worker is victim of a criminal offence',
+        deadline: 'Within 24 hours',
+        steps: [
+          'Ensure the worker is safe first — call emergency services if needed',
+          'Call the PALM Support Line: 1800 51 51 31',
+          'Submit via PALMIS within 24 hours',
+          'Support the worker to access help: police, medical care, consulate'
+        ]
+      },
+      {
+        label: 'Police attend our worksite or accommodation (criminal investigation)',
+        type: 'noncritical',
+        heading: 'Police attendance at worksite or accommodation',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'If the underlying event is already a Critical Incident (e.g. worker was victim of crime), report that as Critical instead — you do not need to report twice',
+          'Escalate to Kylara and directors'
+        ]
+      },
+      {
+        label: 'TOTC is being investigated or charged for a workplace breach',
+        type: 'noncritical',
+        heading: 'TOTC under investigation or charged',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Escalate to Kylara and directors immediately',
+          'Do not respond to investigators or regulators without management direction'
+        ]
+      }
+    ]
+  },
+  welfare: {
+    icon: '🛡️',
+    cat: 'Welfare concern',
+    theme: 'green',
+    prompt: 'What is the concern?',
+    options: [
+      {
+        label: 'A worker needs to be moved immediately for their safety',
+        type: 'critical',
+        heading: 'Immediate relocation required for worker safety',
+        deadline: 'Within 24 hours',
+        steps: [
+          'Relocate the worker first — safety comes before paperwork',
+          'Call the PALM Support Line: 1800 51 51 31',
+          'Submit via PALMIS within 24 hours',
+          'Escalate to your manager immediately'
+        ]
+      },
+      {
+        label: 'Someone has raised a welfare concern about a worker',
+        type: 'noncritical',
+        heading: 'Welfare or wellbeing concern raised',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'This includes any concern about a worker\'s health, safety, or ability to continue in the scheme',
+          'Document who raised the concern and what was said, in their exact words where possible',
+          'You do not need to wait until something serious has happened — report the concern as raised'
+        ]
+      },
+      {
+        label: 'A worker alleges exploitation of themselves or another worker',
+        type: 'noncritical',
+        heading: 'Exploitation allegation',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Escalate to Kylara and directors immediately',
+          'Do not dismiss or minimise — document the allegation exactly as stated by the worker',
+          'Do not discuss the allegation with others not involved in managing the matter'
+        ]
+      },
+      {
+        label: 'There is a serious workplace dispute involving a PALM worker',
+        type: 'noncritical',
+        heading: 'Serious workplace dispute',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Document the dispute in writing before taking any action',
+          'Escalate to your manager before responding to or escalating the dispute',
+          'Do not take sides — your role is to document and report'
+        ]
+      }
+    ]
+  },
+  pay: {
+    icon: '💰',
+    cat: 'Pay or hours',
+    theme: 'teal',
+    prompt: 'What is the issue?',
+    options: [
+      {
+        label: 'A worker has not been paid or has been underpaid',
+        type: 'noncritical',
+        heading: 'Worker not paid in full',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Exception: if it is an accidental admin error that will be fully fixed within 3 business days, reporting is not required — but you must fix it immediately and document it',
+          'Escalate to payroll and Kylara immediately',
+          'Do not wait to see if the worker notices'
+        ]
+      },
+      {
+        label: 'Unauthorised deductions have been taken from pay',
+        type: 'noncritical',
+        heading: 'Unauthorised deductions from wages',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Repay the unauthorised amount to the worker as soon as possible',
+          'Document what was deducted, when, and why it was not authorised',
+          'Escalate to Kylara'
+        ]
+      },
+      {
+        label: 'We cannot give a short-term worker their minimum required hours (120 hrs over 4 weeks)',
+        type: 'noncritical',
+        heading: 'Unable to meet minimum hours requirement',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Include: why the hours were not available, and whether the top-up payment has been made to the worker',
+          'DEWR may grant exceptions for extreme weather events or disasters — include any relevant context in your report'
+        ]
+      }
+    ]
+  },
+  other: {
+    icon: '📌',
+    cat: 'Something else',
+    theme: 'purple',
+    prompt: 'What best describes the situation?',
+    options: [
+      {
+        label: 'A worker has breached their visa conditions',
+        type: 'noncritical',
+        heading: 'Worker visa condition breach',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Also report to Home Affairs separately via ImmiAccount — this is a separate obligation and both must be done',
+          'Escalate to Kylara immediately'
+        ]
+      },
+      {
+        label: 'Our Labour Hire Licence has changed — expired, cancelled, or conditions imposed',
+        type: 'noncritical',
+        heading: 'Labour Hire Licence change',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Escalate to Kylara and directors immediately — this is a serious compliance matter that affects our ability to operate',
+          'Do not take further placements until resolved'
+        ]
+      },
+      {
+        label: 'We sent incorrect or inaccurate information to DEWR',
+        type: 'noncritical',
+        heading: 'Inaccurate information provided to DEWR',
+        deadline: 'By 5pm EST next business day',
+        steps: [
+          'Report as a non-critical incident via PALMIS by 5pm EST next business day',
+          'Escalate to Kylara immediately',
+          'Do not try to correct it quietly — report it properly and transparently'
+        ]
+      },
+      {
+        label: 'A natural disaster, flood, or major event is preventing us from meeting our obligations',
+        type: 'critical',
+        heading: 'Force majeure event',
+        deadline: 'Within 24 hours',
+        steps: [
+          'Notify DEWR within 24 hours via PALMIS',
+          'Include: what has happened, which obligations are affected, your contingency plan, and what support you are providing to workers',
+          'Keep DEWR updated as the situation develops',
+          'This does not need a phone call first unless workers are in immediate danger'
+        ]
+      }
+    ]
+  }
+};
+
+const typeConfig = {
+  critical:    { label: '🚨 Critical Incident',                    css: 'rc-critical',    deadlineLabel: '⏱ Report within 24 hours — phone first' },
+  noncritical: { label: '⚠️ Non-Critical Incident',                css: 'rc-noncritical', deadlineLabel: '⏱ By 5pm EST next business day' },
+  other:       { label: '📋 Other Incident',                       css: 'rc-other',       deadlineLabel: '⏱ Within 3 business days' },
+  notreport:   { label: '✅ Not Reportable to DEWR',               css: 'rc-notreport',   deadlineLabel: null },
+  departure:   { label: '✈️ Departure Report + Non-Critical Incident', css: 'rc-departure', deadlineLabel: '⏱ Both due by 5pm EST next business day' }
+};
+
+let currentCat = null;
+
+function selectCat(key) {
+  currentCat = key;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('cat-' + key).classList.add('selected');
+
+  const d = data[key];
+  document.getElementById('step1').classList.remove('active');
+  document.getElementById('step1').classList.add('done');
+  document.getElementById('step2').classList.add('active');
+
+  const hdr = document.getElementById('qHeader');
+  hdr.className = 'q-header';
+  hdr.innerHTML = `
+    <div class="q-header-icon" style="background:var(--${d.theme === 'teal' ? 'teal' : d.theme === 'purple' ? 'purple' : d.theme === 'green' ? 'green' : d.theme === 'blue' ? 'blue' : d.theme === 'amber' ? 'amber' : 'red'}-pale)">${d.icon}</div>
+    <div class="q-header-text">
+      <div class="q-header-cat">${d.cat}</div>
+      <div class="q-header-title">${d.prompt}</div>
+    </div>`;
+
+  document.getElementById('qPrompt').textContent = 'Select the option that best describes the situation:';
+  const opts = document.getElementById('qOptions');
+  opts.innerHTML = '';
+  d.options.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.innerHTML = `<span class="q-opt-bullet"></span>${o.label}`;
+    btn.onclick = () => showResult(key, i);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('qResult').innerHTML = '';
+  document.getElementById('btnClearResult').style.display = 'none';
+
+  const panel = document.getElementById('qPanel');
+  panel.classList.add('visible');
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+
+function showResult(key, idx) {
+  const opt = data[key].options[idx];
+  const cfg = typeConfig[opt.type];
+
+  document.getElementById('step2').classList.remove('active');
+  document.getElementById('step2').classList.add('done');
+  document.getElementById('step3').classList.add('active');
+
+  const stepsHtml = opt.steps.map((s, i) =>
+    `<li><div class="step-dot">${i + 1}</div><span>${s}</span></li>`
+  ).join('');
+
+  const deadlinePill = cfg.deadlineLabel
+    ? `<span class="result-deadline-pill">${cfg.deadlineLabel}</span>`
+    : '';
+
+  const html = `
+    <div class="result-card ${cfg.css}">
+      <div class="result-top">
+        <div class="result-badge-row">
+          <span class="result-badge">${cfg.label}</span>
+          ${deadlinePill}
+        </div>
+        <div class="result-heading">${opt.heading}</div>
+      </div>
+      <div class="result-bottom">
+        <div class="result-bottom-title">What to do</div>
+        <ul class="result-steps">${stepsHtml}</ul>
+      </div>
+    </div>`;
+
+  const area = document.getElementById('qResult');
+  area.innerHTML = html;
+  document.getElementById('btnClearResult').style.display = 'flex';
+  setTimeout(() => area.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+
+function clearResult() {
+  document.getElementById('qResult').innerHTML = '';
+  document.getElementById('btnClearResult').style.display = 'none';
+  document.getElementById('step2').classList.add('active');
+  document.getElementById('step2').classList.remove('done');
+  document.getElementById('step3').classList.remove('active');
+  document.getElementById('qOptions').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function reset() {
+  currentCat = null;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('qPanel').classList.remove('visible');
+  document.getElementById('qResult').innerHTML = '';
+  document.getElementById('step1').classList.add('active');
+  document.getElementById('step1').classList.remove('done');
+  document.getElementById('step2').classList.remove('active','done');
+  document.getElementById('step3').classList.remove('active','done');
+  document.getElementById('catGrid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
